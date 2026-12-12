@@ -1,12 +1,21 @@
-# importing in FastAPI so I can make the app
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
+from app.database import create_db_and_tables
+from app import models  
+# imported so SQLModel knows the User table exists
 
-# this is the main app object, everything will get attached to it
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(app):
+# runs once when the server starts
+
+    create_db_and_tables()
+    yield
 
 
-# when someone sends a get request to "/" , the func below will run
+app = FastAPI(lifespan=lifespan)
+
+
 @app.get("/")
 def hello():
-    # fastapi will turn this dictionary into json automatically
     return {"message": "hello"}
