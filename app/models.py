@@ -18,3 +18,9 @@ class UserCreate(SQLModel):
 class UserPublic(SQLModel):
     id: int
     email: str
+
+
+# what login sends back
+class Token(SQLModel):
+    access_token: str
+    token_type: str
