@@ -3,7 +3,7 @@ from fastapi import FastAPI, Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlmodel import Session, select
 from app.database import create_db_and_tables, get_session
-from app.models import User, UserCreate, UserPublic, Token
+from app.models import (User, UserCreate, UserPublic, Token, Transaction, TransactionCreate, TransactionUpdate, TransactionPublic)
 from app.security import hash_password, verify_password, create_token, read_token
 
 
@@ -71,3 +71,72 @@ def login(
 @app.get("/me", response_model=UserPublic)
 def me(current_user: User = Depends(get_current_user)):
     return current_user
+
+
+# finds a transaction only if it belongs to the logged in user
+def get_own_transaction(transaction_id, user, session):
+    transaction = session.get(Transaction, transaction_id)
+    # 404 for both missing and someone elses, so we dont reveal which ids exist
+    if transaction is None or transaction.user_id != user.id:
+        raise HTTPException(status_code=404, detail="Transaction not found")
+    return transaction
+
+
+# user_id comes from the token, never from the request body
+@app.post("/transactions", response_model=TransactionPublic, status_code=201)
+def create_transaction(
+    data: TransactionCreate,
+    user: User = Depends(get_current_user),
+    session: Session = Depends(get_session),
+):
+    transaction = Transaction(**data.model_dump(), user_id=user.id)
+    session.add(transaction)
+    session.commit()
+    session.refresh(transaction)
+    return transaction
+
+
+# only returns this users transactions
+@app.get("/transactions", response_model=list[TransactionPublic])
+def list_transactions(
+    user: User = Depends(get_current_user),
+    session: Session = Depends(get_session),
+):
+    query = select(Transaction).where(Transaction.user_id == user.id)
+    return session.exec(query).all()
+
+
+@app.get("/transactions/{transaction_id}", response_model=TransactionPublic)
+def get_transaction(
+    transaction_id: int,
+    user: User = Depends(get_current_user),
+    session: Session = Depends(get_session),
+):
+    return get_own_transaction(transaction_id, user, session)
+
+
+# exclude_unset means only the fields the user sent get changed
+@app.patch("/transactions/{transaction_id}", response_model=TransactionPublic)
+def update_transaction(
+    transaction_id: int,
+    data: TransactionUpdate,
+    user: User = Depends(get_current_user),
+    session: Session = Depends(get_session),
+):
+    transaction = get_own_transaction(transaction_id, user, session)
+    transaction.sqlmodel_update(data.model_dump(exclude_unset=True))
+    session.add(transaction)
+    session.commit()
+    session.refresh(transaction)
+    return transaction
+
+
+@app.delete("/transactions/{transaction_id}", status_code=204)
+def delete_transaction(
+    transaction_id: int,
+    user: User = Depends(get_current_user),
+    session: Session = Depends(get_session),
+):
+    transaction = get_own_transaction(transaction_id, user, session)
+    session.delete(transaction)
+    session.commit()
