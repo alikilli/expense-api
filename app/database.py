@@ -1,5 +1,6 @@
 import os
-from sqlmodel import SQLModel, Session, create_engine
+
+from sqlmodel import Session, SQLModel, create_engine
 
 # reads the db location from the environment, falls back to a local file
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./dev.db")

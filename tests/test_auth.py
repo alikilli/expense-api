@@ -1,8 +1,8 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import jwt
 
-from app.security import SECRET_KEY, ALGORITHM
+from app.security import ALGORITHM, SECRET_KEY
 
 
 def test_register_success(client):
@@ -64,7 +64,7 @@ def test_garbage_token_rejected(client):
 def test_expired_token_rejected(client, make_user):
     make_user()
     expired = jwt.encode(
-        {"sub": "1", "exp": datetime.now(timezone.utc) - timedelta(minutes=1)},
+        {"sub": "1", "exp": datetime.now(UTC) - timedelta(minutes=1)},
         SECRET_KEY,
         algorithm=ALGORITHM,
     )
@@ -75,7 +75,7 @@ def test_expired_token_rejected(client, make_user):
 def test_token_signed_with_wrong_key_rejected(client, make_user):
     make_user()
     forged = jwt.encode(
-        {"sub": "1", "exp": datetime.now(timezone.utc) + timedelta(minutes=5)},
+        {"sub": "1", "exp": datetime.now(UTC) + timedelta(minutes=5)},
         "some-other-key",
         algorithm=ALGORITHM,
     )

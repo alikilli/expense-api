@@ -1,22 +1,22 @@
 import datetime
 from decimal import Decimal
-from typing import Optional
-from sqlmodel import SQLModel, Field
+
+from sqlmodel import Field, SQLModel
 
 
 class User(SQLModel, table=True):
-    id: Optional[int] = Field(default=None, primary_key=True)
+    id: int | None = Field(default=None, primary_key=True)
     email: str = Field(unique=True)
     hashed_password: str
 
 
 # a transaction row, user_id says who owns it
 class Transaction(SQLModel, table=True):
-    id: Optional[int] = Field(default=None, primary_key=True)
+    id: int | None = Field(default=None, primary_key=True)
     amount: Decimal = Field(max_digits=12, decimal_places=2)
     category: str
     date: datetime.date
-    note: Optional[str] = None
+    note: str | None = None
     user_id: int = Field(foreign_key="user.id", index=True)
 
 
@@ -25,15 +25,15 @@ class TransactionCreate(SQLModel):
     amount: Decimal
     category: str
     date: datetime.date
-    note: Optional[str] = None
+    note: str | None = None
 
 
 # for editing, every field is optional
 class TransactionUpdate(SQLModel):
-    amount: Optional[Decimal] = None
-    category: Optional[str] = None
-    date: Optional[datetime.date] = None
-    note: Optional[str] = None
+    amount: Decimal | None = None
+    category: str | None = None
+    date: datetime.date | None = None
+    note: str | None = None
 
 
 class TransactionPublic(SQLModel):
@@ -41,7 +41,7 @@ class TransactionPublic(SQLModel):
     amount: Decimal
     category: str
     date: datetime.date
-    note: Optional[str] = None
+    note: str | None = None
 
 
 # what the user sends when registering

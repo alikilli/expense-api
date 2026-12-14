@@ -1,4 +1,5 @@
 import os
+
 from sqlmodel import SQLModel, create_engine
 
 # reads the db location from the environment and then falls back to a local file

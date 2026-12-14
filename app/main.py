@@ -1,10 +1,21 @@
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Depends, HTTPException
+
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlmodel import Session, select
+
 from app.database import create_db_and_tables, get_session
-from app.models import (User, UserCreate, UserPublic, Token, Transaction, TransactionCreate, TransactionUpdate, TransactionPublic)
-from app.security import hash_password, verify_password, create_token, read_token
+from app.models import (
+    Token,
+    Transaction,
+    TransactionCreate,
+    TransactionPublic,
+    TransactionUpdate,
+    User,
+    UserCreate,
+    UserPublic,
+)
+from app.security import create_token, hash_password, read_token, verify_password
 
 
 # runs once when the server starts, makes the tables
