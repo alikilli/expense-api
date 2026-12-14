@@ -6,9 +6,3 @@ It's in early development with only one working endpoint ('GET /').
 
 ## Planned stack
 Python, FastAPI, PostgreSQL, Docker, GitHub Actions.
-
-
-    python3 -m venv .venv
-    source .venv/bin/activate
-    pip install -r requirements.txt
-    fastapi dev app/main.py
