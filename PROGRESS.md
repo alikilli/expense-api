@@ -29,3 +29,41 @@ Some files ended up in the wrong folder and the import also failed. An old brows
 
 ## Next 
 M2, tests for login failures, epired tokens and cross-user access.
+
+## 13/ 12/ 2026 (yes still the same day)
+## Built
+21 pytests, in auth and transactions using a fresh in memory database for every test.
+
+## Went wrong
+Nothing! :)
+
+## Learned
+I removed the ownership check on purpose and then 3 tests failed. This prpved that the tests would catch a real security bug.
+
+## M3 (docker)
+
+## 14/12/2026
+## Built
+Dockerfile, .dockerignore, docker-commpose.yml with API and Postgres, Postgres volume, healtcheck.
+
+## Went wrong
+The Dockerfile was in app/ so the build couldnt find it. Container crashed with "unable to open database file" becuase the non root use couldnt write the SQLite file. Fixed it by switching to Postgres in Compose.
+
+## Learned
+ The data inside a container is lost when a container is deleted, so the database needs a volume.
+
+ ## Next
+ finish M3 checkpoint then next M4.
+
+ ## 14/12/2026
+ ## Built
+ GitHub actions workflow (.github/workflows/ci.yml) , that will run on every push. It will install dependencies, runs ruff, runs pytests and build the docker image. Also the CI badge is in the README now.
+
+ ## Went wrong
+ ruff found 38 errors on the first run. 23 were fixed automatically, as most were unused imports. the other 15 were B008 warnings, which were flase alarms for FastAPI's depends , so i ignored that rule for app/ in ruff.toml. my first push also got rejected beacuse github has a commit i didnt have locally. i fixed this with git pull --rebase.
+
+ ## Learned
+ CI starts from a clean machine each time, so it catches things that only work on my computer. it will warn me, but wont push unless branch protection is on.
+
+ ## Next
+M5, deployment
