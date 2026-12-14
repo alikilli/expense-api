@@ -1,0 +1,17 @@
+# virtual env, not needed in the image
+.venv
+
+# secrets, must never go in the image
+.env
+
+# git history, not needed
+.git
+
+# python cache files
+__pycache__
+
+# local database files
+*.db
+
+# tests dont need to be in the image
+tests
