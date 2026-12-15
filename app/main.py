@@ -151,3 +151,8 @@ def delete_transaction(
     transaction = get_own_transaction(transaction_id, user, session)
     session.delete(transaction)
     session.commit()
+
+    # checks if the api is running
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
