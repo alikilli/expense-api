@@ -5,6 +5,7 @@ from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlmodel import Session, select
 
 from app.database import create_db_and_tables, get_session
+from app.middleware import log_requests
 from app.models import (
     Token,
     Transaction,
@@ -26,6 +27,7 @@ async def lifespan(app):
 
 
 app = FastAPI(lifespan=lifespan)
+app.middleware("http")(log_requests)
 
 # tells fastapi where to get tokens from, also adds the Authorize button in /docs
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
@@ -152,7 +154,7 @@ def delete_transaction(
     session.delete(transaction)
     session.commit()
 
-    # checks if the api is running
+# checks if the api is running
 @app.get("/health")
 def health():
     return {"status": "healthy"}

@@ -67,3 +67,16 @@ The Dockerfile was in app/ so the build couldnt find it. Container crashed with 
 
  ## Next
 M5, deployment
+
+## 15/12/2026
+## Built
+Deployed the dockerised FastAPI application with a managed PostgrqAQL on Render
+
+## Went wrong
+ The second test user failed authentication with HTTP 401. I resolved this by registering a fresh new test account.
+
+ ## Learned
+ Figured out how to verify a live API using curl, HTTP status codes and JWT authentication
+
+ ## Next
+ M6 and security hardening 
