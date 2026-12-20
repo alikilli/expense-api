@@ -80,3 +80,35 @@ Deployed the dockerised FastAPI application with a managed PostgrqAQL on Render
 
  ## Next
  M6 and security hardening 
+## M6 - Observability and security hardening
+Date: 20/12/2026
+
+### Achievements
+- implemented and verified a live health endpoint
+- added structured JSON request logging
+- implemented unique request IDs and latency tracking
+- integrated Prometheus metrics
+- protected metrics using a dedicated monitoring API key
+- implemented thread-safe sliding-window login rate limiting
+- configured restrictive CORS policies
+- added HTTP security headers
+- integrated dependency vulnerability scanning into CI
+- reached 34 passing automated tests
+- dependency audit reported no known vulnerabilities
+
+### Technical skills developed
+- middleware architecture
+- application observability
+- monitoring and metrics
+- thread safety and shared state
+- defensive programming
+- API security hardening
+- automated security scanning
+
+### Known limitations
+- rate limiting is stored in memory
+- health endpoint does not check database connectivity
+- JWT revocation is not implemented
+- database migrations are not implemented
+- production proxy and security header verification remain outstanding
+- latest CI workflow result requires confirmation
