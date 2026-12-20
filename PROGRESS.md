@@ -60,7 +60,7 @@ The Dockerfile was in app/ so the build couldnt find it. Container crashed with 
  GitHub actions workflow (.github/workflows/ci.yml) , that will run on every push. It will install dependencies, runs ruff, runs pytests and build the docker image. Also the CI badge is in the README now.
 
  ## Went wrong
- ruff found 38 errors on the first run. 23 were fixed automatically, as most were unused imports. the other 15 were B008 warnings, which were flase alarms for FastAPI's depends , so i ignored that rule for app/ in ruff.toml. my first push also got rejected beacuse github has a commit i didnt have locally. i fixed this with git pull --rebase.
+ Ruff found 38 errors on the first run. 23 were fixed automatically, as most were unused imports. the other 15 were B008 warnings, which were flase alarms for FastAPI's depends , so i ignored that rule for app/ in ruff.toml. my first push also got rejected beacuse github has a commit i didnt have locally. i fixed this with git pull --rebase.
 
  ## Learned
  CI starts from a clean machine each time, so it catches things that only work on my computer. it will warn me, but wont push unless branch protection is on.
@@ -80,35 +80,16 @@ Deployed the dockerised FastAPI application with a managed PostgrqAQL on Render
 
  ## Next
  M6 and security hardening 
-## M6 - Observability and security hardening
-Date: 20/12/2026
 
-### Achievements
-- implemented and verified a live health endpoint
-- added structured JSON request logging
-- implemented unique request IDs and latency tracking
-- integrated Prometheus metrics
-- protected metrics using a dedicated monitoring API key
-- implemented thread-safe sliding-window login rate limiting
-- configured restrictive CORS policies
-- added HTTP security headers
-- integrated dependency vulnerability scanning into CI
-- reached 34 passing automated tests
-- dependency audit reported no known vulnerabilities
+ ## 20/12/2026
+ ## Built
+I added a health endpoint, request logging with unique IDs, Prometheus metrics protected by an API key, login rate limiting CORS and security headers. Also I added pip audit to github actions and now I have 34 passing tests.
 
-### Technical skills developed
-- middleware architecture
-- application observability
-- monitoring and metrics
-- thread safety and shared state
-- defensive programming
-- API security hardening
-- automated security scanning
+## Went Wrong
+Kept getting a 404 when testing health endpoint and realised I didnt save the file. I also ran into the same port 8000 issue again because I already had the server running in another terminal.
 
-### Known limitations
-- rate limiting is stored in memory
-- health endpoint does not check database connectivity
-- JWT revocation is not implemented
-- database migrations are not implemented
-- production proxy and security header verification remain outstanding
-- latest CI workflow result requires confirmation
+## Learned
+Middleware lets me run code before and after a request is processed. I also learnt how to simulate time passing using pytest monkeypatch so I could test my 60 second rate limit without without needing to wati a minute each time. I had to reset the login attempts between tests aswell so they didnt affect eachother.
+
+## Next
+M7, final documentation, architecure diagram and project review
