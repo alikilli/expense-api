@@ -5,6 +5,7 @@ from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from prometheus_fastapi_instrumentator import Instrumentator
 from sqlmodel import Session, select
 
+from app.cors import configure_cors
 from app.database import create_db_and_tables, get_session
 from app.metrics import require_metrics_key
 from app.middleware import log_requests
@@ -20,6 +21,7 @@ from app.models import (
 )
 from app.rate_limit import limit_login
 from app.security import create_token, hash_password, read_token, verify_password
+from app.security_headers import add_security_headers
 
 
 # runs once when the server starts, makes the tables
@@ -31,6 +33,8 @@ async def lifespan(app):
 
 app = FastAPI(lifespan=lifespan)
 app.middleware("http")(log_requests)
+configure_cors(app)
+app.middleware("http")(add_security_headers)
 Instrumentator(
     excluded_handlers=["/metrics"], should_ignore_untemplated=True
 ).instrument(app).expose(
