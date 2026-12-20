@@ -93,3 +93,15 @@ Middleware lets me run code before and after a request is processed. I also lear
 
 ## Next
 M7, final documentation, architecure diagram and project review
+
+## Built
+Finished the README with an architecture diagram, instructions on how to run the API locally, testing and limitations. I also cleaned up the repo and completed the final deployment checks.
+
+## Went Wrong
+I found some empty files and an old copy of database.py in the wrong folder. Also I noticed pip audit was only running locally and hadnt actually beem added to github actions, so I fixed that.
+
+## Learned
+Passing tests locally doesnt necessarily mean everything will work when deployed. I also learnt how to check HTTP secuirty headers and CORS restrictions using curl
+
+## Next
+To start my second project hopefully ! :)
