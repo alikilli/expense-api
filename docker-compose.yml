@@ -19,6 +19,8 @@ services:
       - "8000:8000"
     environment:
       SECRET_KEY: ${SECRET_KEY}
+      METRICS_API_KEY: ${METRICS_API_KEY:-}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
       DATABASE_URL: postgresql+psycopg://expense:${DB_PASSWORD}@db:5432/expense
     depends_on:
       db:
