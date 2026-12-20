@@ -6,7 +6,7 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
-    # fake key just for tests, not a real secret
+    # fake key just for tests
     env:
       SECRET_KEY: ci-test-key-not-real
     steps:
@@ -14,7 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.14"
-      - run: pip install -r requirements.txt ruff
+      - run: pip install -r requirements.txt ruff pip-audit==2.10.1
       - run: ruff check .
       - run: pytest
+      - run: pip-audit -r requirements.txt
       - run: docker build -t expense-api .
