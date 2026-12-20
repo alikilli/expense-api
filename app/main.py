@@ -2,9 +2,11 @@ from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
+from prometheus_fastapi_instrumentator import Instrumentator
 from sqlmodel import Session, select
 
 from app.database import create_db_and_tables, get_session
+from app.metrics import require_metrics_key
 from app.middleware import log_requests
 from app.models import (
     Token,
@@ -28,6 +30,11 @@ async def lifespan(app):
 
 app = FastAPI(lifespan=lifespan)
 app.middleware("http")(log_requests)
+Instrumentator(
+    excluded_handlers=["/metrics"], should_ignore_untemplated=True
+).instrument(app).expose(
+    app, include_in_schema=False, dependencies=[Depends(require_metrics_key)]
+)
 
 # tells fastapi where to get tokens from, also adds the Authorize button in /docs
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
@@ -153,6 +160,7 @@ def delete_transaction(
     transaction = get_own_transaction(transaction_id, user, session)
     session.delete(transaction)
     session.commit()
+
 
 # checks if the api is running
 @app.get("/health")
