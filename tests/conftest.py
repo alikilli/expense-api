@@ -10,6 +10,7 @@ from sqlmodel.pool import StaticPool
 
 from app.database import get_session
 from app.main import app
+from app.rate_limit import attempts, lock
 
 
 # gives every test its own fresh empty in-memory database
@@ -41,3 +42,15 @@ def make_user(client):
         return {"Authorization": f"Bearer {token}"}
 
     return _make
+
+
+# resets the rate limiter before and after every test
+@pytest.fixture(autouse=True)
+def reset_rate_limiter():
+    with lock:
+        attempts.clear()
+
+    yield
+
+    with lock:
+        attempts.clear()

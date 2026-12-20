@@ -18,6 +18,7 @@ from app.models import (
     UserCreate,
     UserPublic,
 )
+from app.rate_limit import limit_login
 from app.security import create_token, hash_password, read_token, verify_password
 
 
@@ -75,7 +76,7 @@ def register(user_in: UserCreate, session: Session = Depends(get_session)):
 
 
 # the form field is called username but we use it for the email
-@app.post("/login", response_model=Token)
+@app.post("/login", response_model=Token, dependencies=[Depends(limit_login)])
 def login(
     form: OAuth2PasswordRequestForm = Depends(),
     session: Session = Depends(get_session),
